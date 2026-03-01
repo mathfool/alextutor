@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Alex's Tutor</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <!-- ── Header ─────────────────────────────────────────────── -->
+  <header>
+    <div class="header-inner">
+      <div class="brand">
+        <div class="brand-icon">A</div>
+        <div>
+          <h1>Your Tutor</h1>
+          <p class="tagline">Your personal AI coach</p>
+        </div>
+      </div>
+      <div class="header-controls">
+        <div class="control-group">
+          <label for="subjectSelect">Subject</label>
+          <select id="subjectSelect">
+            <option value="english-essay">English Essay</option>
+            <option value="essay-outline">Essay Outline</option>
+          </select>
+        </div>
+        <div class="control-group">
+          <label for="levelSelect">Grade Level</label>
+          <select id="levelSelect">
+            <option value="9">Grade 9</option>
+            <option value="10">Grade 10</option>
+            <option value="11">Grade 11</option>
+            <option value="12">Grade 12</option>
+          </select>
+        </div>
+        <div class="control-group">
+          <label for="modelSelect">AI Model</label>
+          <select id="modelSelect">
+            <option value="claude">Claude Sonnet</option>
+            <option value="gemini">Gemini 2.0 Flash</option>
+          </select>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ── Main ───────────────────────────────────────────────── -->
+  <main>
+    <!-- Input Panel -->
+    <section class="panel input-panel">
+      <div class="panel-header">
+        <h2>Your Essay</h2>
+        <span class="char-count" id="charCount">0 characters</span>
+      </div>
+
+      <textarea
+        id="essayInput"
+        placeholder="Paste or type your essay here…&#10;&#10;Try to write at least 2–3 paragraphs for the best feedback."
+        spellcheck="true"
+      ></textarea>
+
+      <div class="input-footer">
+        <p class="hint">💡 Tip: Write your own draft first — the AI will coach you through it.</p>
+        <button id="assessBtn" class="btn-primary">
+          <span class="btn-text">Get Assessment</span>
+          <span class="btn-icon">→</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- Results Panel -->
+    <section class="panel results-panel" id="resultsPanel">
+
+      <!-- Empty state -->
+      <div class="empty-state" id="emptyState">
+        <div class="empty-icon">✏️</div>
+        <h3>Ready when you are</h3>
+        <p>Write or paste your essay on the left, then click <strong>Get Assessment</strong> to receive detailed coaching feedback.</p>
+      </div>
+
+      <!-- Loading state -->
+      <div class="loading-state hidden" id="loadingState">
+        <div class="spinner"></div>
+        <p>Alex's Tutor is reading your essay…</p>
+        <p class="loading-sub">This usually takes about 15–20 seconds.</p>
+      </div>
+
+      <!-- Results content -->
+      <div class="results-content hidden" id="resultsContent">
+
+        <!-- Score Hero -->
+        <div class="score-hero">
+          <div class="score-circle" id="scoreCircle">
+            <div class="score-number" id="scoreNumber">--</div>
+            <div class="score-label">/ 100</div>
+          </div>
+          <div class="score-info">
+            <div class="grade-badge" id="gradeBadge">--</div>
+            <p class="score-summary" id="scoreSummary"></p>
+          </div>
+        </div>
+
+        <!-- Category Scores -->
+        <div class="categories">
+          <h3 class="section-title">Category Breakdown</h3>
+          <div class="category-grid" id="categoryGrid"></div>
+        </div>
+
+        <!-- Tabs -->
+        <div class="tabs-section">
+          <div class="tab-bar">
+            <button class="tab-btn active" data-tab="issues">Areas to Improve</button>
+            <button class="tab-btn" data-tab="strengths">Strengths</button>
+            <button class="tab-btn" data-tab="reflect">Reflect & Think</button>
+          </div>
+
+          <!-- Issues Tab -->
+          <div class="tab-panel active" id="tab-issues">
+            <div id="issuesList"></div>
+          </div>
+
+          <!-- Strengths Tab -->
+          <div class="tab-panel hidden" id="tab-strengths">
+            <div id="strengthsList"></div>
+          </div>
+
+          <!-- Reflect Tab -->
+          <div class="tab-panel hidden" id="tab-reflect">
+            <div class="next-step" id="nextStep"></div>
+            <div id="questionsList"></div>
+          </div>
+        </div>
+
+        <!-- Encouragement -->
+        <div class="encouragement-card" id="encouragementCard">
+          <div class="enc-icon">⭐</div>
+          <p id="encouragementText"></p>
+        </div>
+
+        <!-- Re-assess button -->
+        <button class="btn-secondary" id="reassessBtn">Submit a Revised Draft</button>
+      </div>
+
+      <!-- Error state -->
+      <div class="error-state hidden" id="errorState">
+        <div class="error-icon">⚠️</div>
+        <h3>Oops, something went wrong</h3>
+        <p id="errorMessage"></p>
+        <button class="btn-secondary" onclick="resetToInput()">Try Again</button>
+      </div>
+
+    </section>
+  </main>
+
+  <footer>
+    <p>Your Tutor · Built with Claude AI · For 9th Grade ESL Honors</p>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
